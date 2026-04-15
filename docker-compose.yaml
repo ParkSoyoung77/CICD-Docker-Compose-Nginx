@@ -1,24 +1,26 @@
-version: '3.8'
-
 services:
-  nginx-service:
-    # GitHub Actions에서 빌드하여 ECR에 푸시한 이미지를 사용합니다.
-    # 배포 시 환경 변수나 sed 명령어로 태그를 교체하여 사용할 수 있습니다.
+  # 앱을 구분해주는 네임명
+  nginx-app:    
     image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
+    # build:
+    #   context: ./nginx
+    #   dockerfile: Dockerfile
+
+    # 컨테이너 이름 일치: 이미 띄워져있는 컨테이너를 스탑 시키고 컨테이너 덮어쓰기
     container_name: nginx-container
     ports:
       - "80:80"
     volumes:
-      # S3에서 EC2로 동기화한 로컬 경로를 컨테이너 내부와 연결합니다.
-      - /home/ec2-user/nginx/html:/usr/share/nginx/html
       - /home/ec2-user/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf:ro
-    networks:
-      app-network:
-        aliases:
-          - web-server # 네트워크 내부에서 사용할 별칭(Alias)
+      - /home/ec2-user/nginx/html:/usr/share/nginx/html
+      - /home/ec2-user/nginx/logs:/var/log/nginx
     restart: always
+    networks:
+      public-subnet:
+        aliases:
+          - nginx-svc
 
+# networks: 프록시를 사용할 때 별칭
 networks:
-  app-network:
+  public-subnet:
     driver: bridge
-    name: st7-network # 명시적인 네트워크 이름 생성
