@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS S3 & Docker Deploy</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 { color: #232f3e; } /* AWS Dark Blue */
+        p { color: #545b64; }
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: #36d399;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>배포 성공! 🚀</h1>
+        <p>S3에서 파일을 가져와 Nginx 컨테이너로 실행 중입니다.</p>
+        <div class="status-badge">Container Running</div>
+    </div>
+</body>
+</html>
