@@ -54,18 +54,25 @@ jobs:
                 "commands": [
                   "mkdir -p /home/ec2-user/nginx/html /home/ec2-user/nginx/conf.d /home/ec2-user/nginx/logs",
                   "chown -R ec2-user:ec2-user /home/ec2-user/nginx",
+                  
                   "aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/docker-compose.yaml /home/ec2-user/nginx/docker-compose.yaml",
                   "aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/conf.d/default.conf /home/ec2-user/nginx/default.conf",
                   "aws s3 sync s3://${{ secrets.S3_BUCKET_NAME }}/html/ /home/ec2-user/nginx/html/ --delete",
+                  
                   "echo \"ECR_REGISTRY=${{ steps.login-ecr.outputs.registry }}\" > /home/ec2-user/nginx/.env",
                   "echo \"ECR_REPOSITORY=${{ secrets.ECR_REPOSITORY }}\" >> /home/ec2-user/nginx/.env",
                   "echo \"IMAGE_TAG=${{ github.sha }}\" >> /home/ec2-user/nginx/.env",
                   "aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | docker login --username AWS --password-stdin ${{ steps.login-ecr.outputs.registry }}",
+                  
                   "docker stop nginx-container || true",
                   "docker rm nginx-container || true",
+                  "docker rmi $(docker images -q)",
+
                   "cd /home/ec2-user/nginx",
                   "docker compose pull",
                   "docker compose up -d --remove-orphans",
+                  "rm -f /home/ec2-user/docker-compose.yaml",
+                  "rm -f /home/ec2-user/nginx/Dockerfile",
                   "docker image prune -f"
                 ]
               }'
